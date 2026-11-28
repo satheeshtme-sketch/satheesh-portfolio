@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Satheesh T is a UI/UX and aspiring Product Designer with a background in civil engineering and system administration. Explore selected design work and experience.">
+  <title>Satheesh T — UI/UX & Product Designer</title>
+  <style>
+    :root {
+      --bg: #f8f8f5; --surface: #fff; --ink: #172033; --muted: #687184;
+      --line: #e5e7eb; --accent: #ff5a00; --accent-soft: #fff0e8;
+      --green: #eaf4ef; --shadow: 0 18px 55px rgba(23,32,51,.08);
+      --radius: 22px; --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #ff9b68; outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248,248,245,.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(229,231,235,.8); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; background: var(--ink); color: white; font-size: 17px; }
+    .brand-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #515b6c; font-size: 13px; font-weight: 650; }
+    .nav-links a:hover { color: var(--accent); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 19px; border-radius: 999px; background: var(--accent); color: white; font-size: 13px; font-weight: 750; border: 1px solid var(--accent); transition: transform .2s, box-shadow .2s; box-shadow: 0 8px 22px rgba(255,90,0,.17); }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255,90,0,.22); }
+    .button.secondary { color: var(--ink); background: transparent; border-color: #d6d9df; box-shadow: none; }
+    .button.secondary:hover { border-color: var(--ink); }
+    .hero { padding: 86px 0 94px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; }
+    .eyebrow, .section-label { color: var(--accent); text-transform: uppercase; letter-spacing: .17em; font-size: 11px; font-weight: 850; }
+    h1 { margin: 19px 0 20px; max-width: 680px; font-size: clamp(48px, 6.2vw, 78px); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; margin-top: 29px; color: #566174; font-size: 12px; font-weight: 650; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #29a36a; box-shadow: 0 0 0 4px #29a36a20; }
+    .visual { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .visual-card { width: min(100%, 455px); min-height: 370px; padding: 28px; border-radius: 30px; background: #172033; color: white; box-shadow: 0 28px 70px rgba(23,32,51,.17); position: relative; overflow: hidden; }
+    .visual-card:before, .visual-card:after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .visual-card:before { width: 310px; height: 310px; right: -110px; top: -110px; background: rgba(255,90,0,.24); filter: blur(2px); }
+    .visual-card:after { width: 230px; height: 230px; left: -120px; bottom: -130px; background: rgba(91,177,194,.18); }
+    .visual-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; color: #c4ccda; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .visual-monogram { height: 180px; display: grid; place-items: center; position: relative; z-index: 1; }
+    .monogram { font-size: clamp(110px, 16vw, 170px); line-height: 1; font-weight: 850; letter-spacing: -.12em; color: white; text-shadow: 10px 15px 0 rgba(255,90,0,.9); transform: rotate(-7deg); }
+    .visual-bottom { position: relative; z-index: 1; border-top: 1px solid #ffffff2b; padding-top: 19px; display: flex; justify-content: space-between; gap: 14px; align-items: end; }
+    .visual-bottom strong { display: block; font-size: 17px; }
+    .visual-bottom small { color: #b9c2d0; font-size: 11px; }
+    .visual-chip { padding: 8px 11px; border-radius: 999px; color: #ffd6c3; background: #ff5a0024; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .floating-note { position: absolute; z-index: 2; right: -8px; bottom: 28px; background: white; border: 1px solid var(--line); border-radius: 15px; padding: 13px 16px; box-shadow: var(--shadow); font-size: 11px; color: var(--muted); }
+    .floating-note strong { display: block; color: var(--ink); font-size: 13px; }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+    h2 { margin: 10px 0 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.05em; }
+    .section-intro { max-width: 570px; color: var(--muted); font-size: 14px; line-height: 1.8; margin: 14px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 27px; }
+    .surface h3 { margin: 0 0 12px; font-size: 19px; letter-spacing: -.025em; }
+    .surface p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px; }
+    .principle { background: var(--green); border-radius: 15px; padding: 16px; }
+    .principle strong { display: block; font-size: 13px; }
+    .principle span { color: var(--muted); font-size: 11px; }
+    .experience-list { display: grid; gap: 14px; }
+    .experience { display: grid; grid-template-columns: 190px 1fr; gap: 25px; padding: 25px 27px; background: white; border: 1px solid var(--line); border-radius: 19px; }
+    .experience-date { color: var(--accent); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .experience h3 { margin: 4px 0 5px; font-size: 18px; }
+    .company { color: #596477; font-size: 13px; font-weight: 700; }
+    .experience p { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .tag { padding: 6px 9px; border-radius: 999px; background: #f1f2f4; color: #596477; font-size: 10px; font-weight: 700; }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 22px; transition: transform .2s, box-shadow .2s; }
+    .project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .project-cover { min-height: 185px; padding: 23px; display: flex; align-items: end; justify-content: space-between; position: relative; overflow: hidden; }
+    .project-cover.orange { background: #fff0e8; }
+    .project-cover.blue { background: #eaf2f7; }
+    .project-cover.green { background: #eaf4ef; }
+    .project-cover.purple { background: #f0edf8; }
+    .cover-label { position: relative; z-index: 1; font-size: 11px; font-weight: 850; letter-spacing: .12em; color: #515b6c; text-transform: uppercase; }
+    .cover-title { position: relative; z-index: 1; font-size: 31px; line-height: 1; letter-spacing: -.06em; font-weight: 850; color: var(--ink); }
+    .cover-symbol { position: absolute; right: 25px; top: 8px; font-size: 118px; font-weight: 900; line-height: 1; color: rgba(23,32,51,.08); }
+    .project-body { padding: 23px 24px 25px; }
+    .project-type { color: var(--accent); font-size: 10px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .project h3 { margin: 7px 0 8px; font-size: 21px; letter-spacing: -.035em; }
+    .project p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .project-meta { margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); color: #667084; font-size: 11px; font-weight: 700; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
+    .skill-card { padding: 19px; background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .skill-card h3 { margin: 0 0 12px; font-size: 13px; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .education-item { padding: 21px; background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .education-item strong { display: block; font-size: 15px; }
+    .education-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .contact-panel { padding: 44px; border-radius: 27px; background: var(--ink); color: white; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact-panel h2 { max-width: 620px; }
+    .contact-panel p { color: #c2c9d5; font-size: 14px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-panel .button.secondary { color: white; border-color: #ffffff50; }
+    footer { padding: 26px 0 35px; color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 15px; } .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 58px; }
+      .visual { min-height: 380px; } .visual-card { max-width: 520px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .nav { min-height: 68px; } .nav-links { display: none; } .nav > .button { padding: 10px 13px; font-size: 11px; }
+      .hero { padding: 45px 0 62px; } h1 { font-size: clamp(46px, 14vw, 65px); }
+      .hero-copy { font-size: 15px; } .visual { min-height: 330px; }
+      .visual-card { min-height: 315px; padding: 22px; border-radius: 23px; }
+      .visual-monogram { height: 145px; } .floating-note { right: -2px; bottom: 10px; }
+      section { padding: 62px 0; } .section-heading { display: block; }
+      .about-grid, .project-grid, .education { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .experience { grid-template-columns: 1fr; gap: 8px; padding: 21px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .skill-card { padding: 15px; }
+      .contact-panel { padding: 28px 22px; display: block; }
+      .contact-actions { margin-top: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Satheesh T home">
+        <span class="brand-mark">ST</span>
+        <span>Satheesh T<span class="brand-sub">UI/UX · Product Design</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+      <a class="button" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home" style="border:0">
+      <div>
+        <div class="eyebrow">Hello, I’m Satheesh T</div>
+        <h1>I design clear, useful <span>digital experiences.</span></h1>
+        <p class="hero-copy">I’m an engineer-turned technology professional building my career in UI/UX and Product Design. I combine structured problem-solving, technical understanding and visual thinking to make digital products easier to use.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="mailto:Satheesht.me@gmail.com?subject=Portfolio%20Enquiry">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="availability"><span class="dot"></span> Based in Coimbatore, India · Open to UI/UX opportunities</div>
+      </div>
+      <div class="visual" aria-label="Graphic introduction to Satheesh">
+        <div class="visual-card">
+          <div class="visual-top"><span>Designing with purpose</span><span>Portfolio · 2026</span></div>
+          <div class="visual-monogram"><div class="monogram">ST</div></div>
+          <div class="visual-bottom">
+            <div><strong>Satheesh T</strong><small>UI/UX Designer · Product Design</small></div>
+            <span class="visual-chip">Curious by nature</span>
+          </div>
+        </div>
+        <div class="floating-note"><strong>3 perspectives</strong>Engineering · Systems · Design</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">About me</div><h2>Different experiences.<br>One problem-solving mindset.</h2></div>
+          <p class="section-intro">My journey across civil engineering, IT operations and design has shaped the way I approach problems: understand the structure, learn how the system works, then make the experience simpler.</p>
+        </div>
+        <div class="about-grid">
+          <article class="surface">
+            <h3>A little about my approach</h3>
+            <p>I enjoy understanding people’s needs, organizing complex information and translating ideas into clear interfaces. I’m currently strengthening my UX process through research, information architecture, wireframing, prototyping and visual design.</p>
+          </article>
+          <article class="surface">
+            <h3>What I bring to a team</h3>
+            <p>A mix of engineering discipline, hands-on technical experience and a growing product-design practice. I value thoughtful collaboration, clear communication and continuous learning.</p>
+            <div class="principles">
+              <div class="principle"><strong>Understand</strong><span>Research the real problem</span></div>
+              <div class="principle"><strong>Simplify</strong><span>Make flows feel clear</span></div>
+              <div class="principle"><strong>Improve</strong><span>Iterate with purpose</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">Experience</div><h2>Where I’ve been learning.</h2></div>
+          <p class="section-intro">A career path that connects real-world project execution, technology operations and user-centred design.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience">
+            <div class="experience-date">Nov 2026 — Present</div>
+            <div><h3>UI/UX Design Intern</h3><div class="company">HealTether</div>
+              <p>Contributing to the website redesign of HealTether’s healthcare platform, focusing on landing pages and product pages. Work includes UX research, content organization, information architecture, wireframes and visual UI design.</p>
+              <div class="tags"><span class="tag">UX Research</span><span class="tag">Information Architecture</span><span class="tag">Wireframing</span><span class="tag">Figma</span></div>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-date">Nov 2025 — Present</div>
+            <div><h3>Associate Engineer · System Administration</h3><div class="company">Analog and Digital Labs Private Limited</div>
+              <p>Supporting server maintenance and system administration, including Linux environments, backups, networking basics, hardware and CCTV/ANPR systems used in traffic-violation case detection workflows.</p>
+              <div class="tags"><span class="tag">Linux</span><span class="tag">Server Maintenance</span><span class="tag">Networking</span><span class="tag">CCTV / ANPR</span></div>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-date">Previous experience</div>
+            <div><h3>Site Engineer</h3><div class="company">Civil Engineering</div>
+              <p>Worked on site execution, interpreting structural drawings and coordinating practical construction activities. This experience built a strong foundation in detail, planning and structured problem-solving.</p>
+              <div class="tags"><span class="tag">Site Execution</span><span class="tag">Structural Drawings</span><span class="tag">AutoCAD</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">Selected work</div><h2>Ideas shaped into experiences.</h2></div>
+          <p class="section-intro">A selection of product and web concepts. Detailed case studies and prototype links can be added as they are ready to share.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-cover orange"><span class="cover-label">Construction · Product concept</span><span class="cover-symbol">⌂</span><span class="cover-title">CMLink</span></div>
+            <div class="project-body"><div class="project-type">UI/UX · Product Design</div><h3>Construction Management Platform</h3>
+              <p>A connected workspace concept for project teams to manage project updates, daily reports, documents, materials, labour, attendance, site photos, payments and issues.</p>
+              <div class="project-meta">Focus: Product structure · Dashboard · Workflow design</div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-cover blue"><span class="cover-label">Healthcare · Website redesign</span><span class="cover-symbol">✳</span><span class="cover-title">HealTether</span></div>
+            <div class="project-body"><div class="project-type">Internship · Ongoing</div><h3>Healthcare Platform Website</h3>
+              <p>Redesigning the public-facing landing and product pages with clearer content hierarchy, improved navigation and a consistent visual direction. The internal hospital management software is outside this redesign scope.</p>
+              <div class="project-meta">Focus: UX research · Sitemap · Wireframes · Visual UI</div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-cover green"><span class="cover-label">Mobile · App concept</span><span class="cover-symbol">◉</span><span class="cover-title">Ezhilz</span></div>
+            <div class="project-body"><div class="project-type">App Concept · Interaction Design</div><h3>AI Voice Companion</h3>
+              <p>An Android voice-companion concept for Tamil and English conversations, daily briefings, alarms, reminders and notification summaries.</p>
+              <div class="project-meta">Focus: Voice interaction · Onboarding · Mobile UI</div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-cover purple"><span class="cover-label">Fitness · Web concept</span><span class="cover-symbol">↗</span><span class="cover-title">Gym Website</span></div>
+            <div class="project-body"><div class="project-type">Web Design · Figma</div><h3>Gym Website Concept</h3>
+              <p>A modern fitness website concept designed to present services and guide visitors through a straightforward browsing experience.</p>
+              <div class="project-meta">Focus: Responsive layout · Visual hierarchy · UI design</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-label">Skills & tools</div><h2>Tools I work with.</h2></div></div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>UI/UX & Visual Design</h3><p>Figma<br>Adobe XD<br>Photoshop<br>Illustrator</p></article>
+          <article class="skill-card"><h3>Research & Workflow</h3><p>UX Research<br>Competitor Benchmarking<br>Wireframing<br>Prototyping</p></article>
+          <article class="skill-card"><h3>IT & Systems</h3><p>Linux<br>Networking Basics<br>Docker<br>CCTV / ANPR<br>Hardware</p></article>
+          <article class="skill-card"><h3>Engineering & Other</h3><p>AutoCAD<br>Structural Engineering<br>Git<br>VS Code<br>Communication</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading"><div><div class="section-label">Education</div><h2>Learning foundations.</h2></div></div>
+        <div class="education">
+          <div class="education-item"><strong>M.E. — Structural Engineering</strong><span>Kumaraguru College of Technology (KCT) · 2018–2020</span></div>
+          <div class="education-item"><strong>B.E. — Civil Engineering</strong><span>Hindusthan College of Engineering and Technology · 2014–2018</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div><div class="section-label">Have a project or opportunity?</div><h2>Let’s make something useful and meaningful.</h2><p>I’m interested in UI/UX and Product Design opportunities in Coimbatore and remote teams.</p></div>
+          <div class="contact-actions">
+            <a class="button" href="mailto:Satheesht.me@gmail.com?subject=Portfolio%20Enquiry">Satheesht.me@gmail.com ↗</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/satheesht2110/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-row"><span>© 2026 Satheesh T. All rights reserved.</span><span>Designed with curiosity and a focus on useful experiences.</span></div></footer>
+</body>
+</html>
