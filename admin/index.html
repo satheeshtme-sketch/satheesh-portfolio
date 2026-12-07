@@ -200,10 +200,97 @@ button:hover { opacity: .85; }
   .stats { grid-template-columns: 1fr; }
   .project { align-items: flex-start; }
 }
+  
+/* Authentication */
+.layout {
+  display: none;
+}
+
+body.authenticated .layout {
+  display: flex;
+}
+
+#auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.auth-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.auth-card button {
+  width: 100%;
+}
+
+#auth-message {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#github-user {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.logout-button {
+  background: #292c38;
+  border: 1px solid var(--border);
+}
+
 </style>
 </head>
 
+
 <body>
+
+<div id="auth-screen">
+  <div class="auth-card">
+    <h1>SATHEESH<span style="color:#8b7cff">.</span></h1>
+
+    <p>
+      Welcome to your Portfolio CMS.
+      Sign in with your authorized GitHub account to manage your portfolio.
+    </p>
+
+    <a href="https://satheesh-portfolio-api.satheesht-me.workers.dev/auth/login">
+      <button type="button">Continue with GitHub</button>
+    </a>
+
+    <div id="auth-message">Checking your login session...</div>
+  </div>
+</div>
+
 <div class="layout">
 
   <aside class="sidebar">
@@ -237,7 +324,15 @@ button:hover { opacity: .85; }
         <h1>Dashboard</h1>
         <p class="subtitle">Welcome to your portfolio management system.</p>
       </div>
-      <div class="avatar">ST</div>
+      
+<div class="account-actions">
+  <span id="github-user">Checking...</span>
+  <div class="avatar">ST</div>
+  <button class="logout-button" id="logout-button" type="button">
+    Logout
+  </button>
+</div>
+
     </header>
 
     <section class="stats">
@@ -277,11 +372,90 @@ button:hover { opacity: .85; }
 </div>
 
 <script>
+
+const API_URL =
+  "https://satheesh-portfolio-api.satheesht-me.workers.dev";
+
+const SESSION_KEY = "satheesh_cms_session";
+
+function showLogin(message) {
+  document.body.classList.remove("authenticated");
+
+  document.getElementById("auth-message").textContent = message;
+}
+
+function getSessionFromUrl() {
+  const params = new URLSearchParams(
+    window.location.hash.slice(1)
+  );
+
+  return params.get("session");
+}
+
+async function verifyLogin() {
+  const authMessage = document.getElementById("auth-message");
+
+  try {
+    // Capture the session returned by GitHub login.
+    const sessionFromUrl = getSessionFromUrl();
+
+    if (sessionFromUrl) {
+      sessionStorage.setItem(SESSION_KEY, sessionFromUrl);
+
+      // Remove the session from the browser address bar.
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+
+    const session = sessionStorage.getItem(SESSION_KEY);
+
+    if (!session) {
+      showLogin("Please sign in with your GitHub account.");
+      return;
+    }
+
+    authMessage.textContent = "Verifying your GitHub account...";
+
+    const response = await fetch(`${API_URL}/api/me`, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${session}`
+      },
+      cache: "no-store"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      sessionStorage.removeItem(SESSION_KEY);
+      showLogin("Your session expired. Please sign in again.");
+      return;
+    }
+
+    // Authentication successful.
+    document.body.classList.add("authenticated");
+
+    document.getElementById("github-user").textContent =
+      result.username;
+
+    await loadAdminDashboard();
+
+  } catch (error) {
+    console.error("Authentication error:", error);
+    showLogin("Unable to verify login. Please try again.");
+  }
+}
+
 async function loadAdminDashboard() {
   const list = document.getElementById("project-list");
 
   try {
-    const response = await fetch("../data/projects.json");
+    const response = await fetch("../data/projects.json", {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
       throw new Error("Project data unavailable");
@@ -321,7 +495,9 @@ async function loadAdminDashboard() {
       const status = document.createElement("span");
       status.className = "status";
       status.textContent =
-        project.status === "published" ? "● Published" : "● Draft";
+        project.status === "published"
+          ? "● Published"
+          : "● Draft";
 
       item.append(details, status);
       list.appendChild(item);
@@ -333,7 +509,17 @@ async function loadAdminDashboard() {
   }
 }
 
-loadAdminDashboard();
+document.getElementById("logout-button").addEventListener(
+  "click",
+  () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    window.location.reload();
+  }
+);
+
+// Start authentication when the page loads.
+verifyLogin();
+
 </script>
 
 </body>
