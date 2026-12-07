@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satheesh | Portfolio Admin</title>
+
+<style>
+:root {
+  --bg: #101116;
+  --panel: #191b24;
+  --border: #292c38;
+  --accent: #8b7cff;
+  --text: #f4f4f8;
+  --muted: #9295a5;
+  --green: #49c99a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 38px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 24px 10px 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: #302b50;
+  color: white;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+h1 { font-size: 27px; }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #302b50;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat, .section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat h2 {
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-header h2 { font-size: 18px; }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { opacity: .85; }
+
+.project-list {
+  display: grid;
+  gap: 12px;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: #20222c;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.project h3 { font-size: 14px; }
+
+.project p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.status {
+  color: var(--green);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+@media(max-width: 750px) {
+  .sidebar { width: 68px; padding: 20px 8px; }
+  .logo { font-size: 0; text-align: center; }
+  .logo span { font-size: 20px; }
+  .nav-label { display: none; }
+  .nav a { font-size: 0; text-align: center; }
+  .nav a::first-letter { font-size: 17px; }
+  main { padding: 20px 12px; }
+  .stats { grid-template-columns: 1fr; }
+  .project { align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">SATHEESH<span>.</span></div>
+
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <a href="#" class="active">▦ Dashboard</a>
+      <a href="#projects">▣ Projects</a>
+      <a href="#">✎ Practice Designs</a>
+    </nav>
+
+    <div class="nav-label">Personal</div>
+    <nav class="nav">
+      <a href="#">♙ Profile</a>
+      <a href="#">▤ Education</a>
+      <a href="#">◷ Experience</a>
+      <a href="#">✧ Skills</a>
+      <a href="#">▧ Certificates</a>
+    </nav>
+
+    <div class="nav-label">Settings</div>
+    <nav class="nav">
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Welcome to your portfolio management system.</p>
+      </div>
+      <div class="avatar">ST</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <p>Total Projects</p>
+        <h2 id="total-projects">--</h2>
+      </div>
+      <div class="stat">
+        <p>Published Projects</p>
+        <h2 id="published-projects">--</h2>
+      </div>
+      <div class="stat">
+        <p>Draft Projects</p>
+        <h2 id="draft-projects">--</h2>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-header">
+        <h2>Recent Projects</h2>
+        <span style="font-size:12px;color:#9295a5">
+          Project overview
+        </span>
+      </div>
+
+      <div class="project-list" id="project-list">
+        Loading projects...
+      </div>
+
+      <p class="note">
+        Preview mode: This dashboard currently reads project data
+        from GitHub Pages. Secure editing and publishing will be
+        enabled after backend authentication is configured.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script>
+async function loadAdminDashboard() {
+  const list = document.getElementById("project-list");
+
+  try {
+    const response = await fetch("../data/projects.json");
+
+    if (!response.ok) {
+      throw new Error("Project data unavailable");
+    }
+
+    const projects = await response.json();
+
+    const published = projects.filter(
+      project => project.status === "published"
+    );
+
+    document.getElementById("total-projects").textContent =
+      projects.length;
+
+    document.getElementById("published-projects").textContent =
+      published.length;
+
+    document.getElementById("draft-projects").textContent =
+      projects.length - published.length;
+
+    list.replaceChildren();
+
+    projects.forEach(project => {
+      const item = document.createElement("div");
+      item.className = "project";
+
+      const details = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+
+      const category = document.createElement("p");
+      category.textContent = project.category || "Uncategorized";
+
+      details.append(title, category);
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent =
+        project.status === "published" ? "● Published" : "● Draft";
+
+      item.append(details, status);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    list.textContent = "Unable to load project data.";
+    console.error(error);
+  }
+}
+
+loadAdminDashboard();
+</script>
+
+</body>
+</html>
