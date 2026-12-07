@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "cmlink",
+    "title": "Construction Management Platform",
+    "name": "CMLink",
+    "category": "UI/UX · Product Design",
+    "type": "Construction · Product concept",
+    "description": "A connected workspace for construction teams to manage projects, daily reports, documents, materials, labour, attendance, site photos, payments and issues.",
+    "focus": "Product structure · Dashboard · Workflow design",
+    "coverStyle": "orange",
+    "symbol": "⌂",
+    "image": "",
+    "figmaUrl": "",
+    "behanceUrl": "",
+    "status": "published"
+  },
+  {
+    "id": "healtether",
+    "title": "Healthcare Platform Website",
+    "name": "HealTether",
+    "category": "Internship · Ongoing",
+    "type": "Healthcare · Website redesign",
+    "description": "Redesigning public-facing landing and product pages with clearer content hierarchy, improved navigation and consistent visual direction.",
+    "focus": "UX research · Sitemap · Wireframes · Visual UI",
+    "coverStyle": "blue",
+    "symbol": "✳",
+    "image": "",
+    "figmaUrl": "",
+    "behanceUrl": "",
+    "status": "published"
+  },
+  {
+    "id": "ezhilz",
+    "title": "AI Voice Companion",
+    "name": "Ezhilz",
+    "category": "App Concept · Interaction Design",
+    "type": "Mobile · App concept",
+    "description": "An Android voice-companion concept for Tamil and English conversations, daily briefings, alarms, reminders and notification summaries.",
+    "focus": "Voice interaction · Onboarding · Mobile UI",
+    "coverStyle": "green",
+    "symbol": "◉",
+    "image": "",
+    "figmaUrl": "",
+    "behanceUrl": "",
+    "status": "published"
+  },
+  {
+    "id": "gym-website",
+    "title": "Gym Website Concept",
+    "name": "Gym Website",
+    "category": "Web Design · Figma",
+    "type": "Fitness · Web concept",
+    "description": "A modern fitness website concept designed to present services and guide visitors through a straightforward browsing experience.",
+    "focus": "Responsive layout · Visual hierarchy · UI design",
+    "coverStyle": "purple",
+    "symbol": "↗",
+    "image": "",
+    "figmaUrl": "",
+    "behanceUrl": "",
+    "status": "published"
+  }
+]
