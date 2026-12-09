@@ -22,7 +22,15 @@
     .site-header { position: sticky; top: 0; z-index: 20; background: rgba(248,248,245,.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(229,231,235,.8); }
     .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
-    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; background: var(--ink); color: white; font-size: 17px; }
+    .brand-photo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid white;
+  display: block;
+}
     .brand-sub { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-top: 1px; }
     .nav-links { display: flex; align-items: center; gap: 28px; color: #515b6c; font-size: 13px; font-weight: 650; }
     .nav-links a:hover { color: var(--accent); }
