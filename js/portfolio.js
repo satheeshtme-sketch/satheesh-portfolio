@@ -21,6 +21,7 @@ async function loadPortfolioProjects() {
         const article = document.createElement("article");
         article.className = "project";
 
+        // Project cover
         const cover = document.createElement("div");
         cover.className = `project-cover ${project.coverStyle || "orange"}`;
 
@@ -38,7 +39,8 @@ async function loadPortfolioProjects() {
 
         cover.append(label, symbol, title);
 
-        if (project.image) {
+        // Show cover image only when there is no gallery
+        if (project.image && !project.gallery?.length) {
           const img = document.createElement("img");
           img.src = project.image;
           img.alt = project.title;
@@ -49,6 +51,7 @@ async function loadPortfolioProjects() {
           cover.prepend(img);
         }
 
+        // Project information
         const body = document.createElement("div");
         body.className = "project-body";
 
@@ -68,14 +71,50 @@ async function loadPortfolioProjects() {
 
         body.append(category, heading, description, meta);
 
-        article.append(cover, body);
+        // Project image gallery
+        if (Array.isArray(project.gallery) && project.gallery.length > 0) {
+          const gallerySection = document.createElement("div");
+          gallerySection.className = "project-gallery";
+          gallerySection.style.marginTop = "20px";
 
+          const galleryHeading = document.createElement("h4");
+          galleryHeading.textContent = "Selected Design Works";
+          galleryHeading.style.marginBottom = "12px";
+
+          const galleryGrid = document.createElement("div");
+          galleryGrid.style.display = "grid";
+          galleryGrid.style.gridTemplateColumns =
+            "repeat(auto-fit, minmax(130px, 1fr))";
+          galleryGrid.style.gap = "10px";
+
+          project.gallery.forEach((imagePath, index) => {
+            const galleryImage = document.createElement("img");
+
+            galleryImage.src = imagePath;
+            galleryImage.alt =
+              `${project.title} - Design ${index + 1}`;
+            galleryImage.loading = "lazy";
+
+            galleryImage.style.width = "100%";
+            galleryImage.style.aspectRatio = "1 / 1";
+            galleryImage.style.objectFit = "cover";
+            galleryImage.style.borderRadius = "8px";
+
+            galleryGrid.appendChild(galleryImage);
+          });
+
+          gallerySection.append(galleryHeading, galleryGrid);
+          body.appendChild(gallerySection);
+        }
+
+        article.append(cover, body);
         projectGrid.appendChild(article);
       });
 
   } catch (error) {
     console.error("Portfolio loading error:", error);
-    projectGrid.textContent = "Projects are temporarily unavailable.";
+    projectGrid.textContent =
+      "Projects are temporarily unavailable.";
   }
 }
 
